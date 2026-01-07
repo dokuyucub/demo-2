@@ -35,7 +35,7 @@ export async function POST(request: NextRequest) {
 
     // Mock payment processing - 80% success rate for demo
     const paymentSuccess = Math.random() > 0.2
-    const transactionId = `txn_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`
+    const transactionId = `txn_${Date.now()}_${Math.random().toString(36).slice(2, 11)}`
 
     if (paymentSuccess) {
       // Update order status to paid
