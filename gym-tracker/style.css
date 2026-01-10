@@ -1,0 +1,470 @@
+/* ========================================
+   GYM TRACKER - Code Editor Theme
+   ======================================== */
+
+:root {
+  /* Editor Background Colors */
+  --bg-primary: #1e1e2e;
+  --bg-secondary: #181825;
+  --bg-tertiary: #11111b;
+  --bg-hover: #313244;
+  --bg-active: #45475a;
+
+  /* Syntax Highlighting Colors */
+  --keyword: #cba6f7;      /* purple - const, function, return */
+  --function: #89b4fa;     /* blue - function names */
+  --variable: #f38ba8;     /* pink - variables */
+  --string: #a6e3a1;       /* green - strings */
+  --number: #fab387;       /* peach - numbers */
+  --comment: #6c7086;      /* gray - comments */
+  --operator: #89dceb;     /* cyan - operators */
+  --bracket: #f9e2af;      /* yellow - brackets */
+  --punctuation: #bac2de;  /* light gray - punctuation */
+  --property: #f5c2e7;     /* pink - properties */
+
+  /* Text Colors */
+  --text-primary: #cdd6f4;
+  --text-secondary: #a6adc8;
+  --text-muted: #6c7086;
+
+  /* UI Colors */
+  --border: #313244;
+  --danger: #f38ba8;
+  --success: #a6e3a1;
+
+  /* Spacing */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
+
+  /* Border Radius */
+  --radius: 6px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'JetBrains Mono', 'Fira Code', 'Consolas', monospace;
+  background: var(--bg-tertiary);
+  color: var(--text-primary);
+  min-height: 100vh;
+  line-height: 1.6;
+  font-size: 14px;
+}
+
+/* App Container */
+.app {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: var(--space-md);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Header */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--space-lg) 0;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: var(--space-xl);
+}
+
+.logo {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.date-display {
+  font-size: 0.85rem;
+}
+
+/* Syntax Highlighting Classes */
+.keyword { color: var(--keyword); }
+.function { color: var(--function); }
+.variable { color: var(--variable); }
+.string { color: var(--string); }
+.number { color: var(--number); }
+.comment { color: var(--comment); font-style: italic; }
+.operator { color: var(--operator); }
+.bracket { color: var(--bracket); }
+.punctuation { color: var(--punctuation); }
+.property { color: var(--property); }
+
+/* Main Content */
+.main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+}
+
+/* Stats Section */
+.stats-section {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-md);
+}
+
+.stat-card {
+  background: var(--bg-secondary);
+  padding: var(--space-lg);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.stat-label {
+  font-size: 0.75rem;
+  text-transform: lowercase;
+}
+
+.stat-value {
+  font-size: 1.75rem;
+  font-weight: 700;
+}
+
+.stat-unit {
+  font-size: 0.85rem;
+  color: var(--comment);
+  margin-left: var(--space-xs);
+}
+
+/* Section Headers */
+.section-header,
+.section-footer {
+  padding: var(--space-sm) 0;
+  font-size: 0.9rem;
+}
+
+/* Workout Form */
+.workout-form-section {
+  background: var(--bg-secondary);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  padding: var(--space-lg);
+}
+
+.workout-form {
+  padding: var(--space-md) 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.form-group label {
+  font-size: 0.85rem;
+  padding-left: var(--space-sm);
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-md);
+}
+
+.input-field {
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: var(--space-sm) var(--space-md);
+  color: var(--string);
+  font-family: inherit;
+  font-size: 0.9rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.input-field:focus {
+  outline: none;
+  border-color: var(--function);
+  box-shadow: 0 0 0 2px rgba(137, 180, 250, 0.15);
+}
+
+.input-field::placeholder {
+  color: var(--comment);
+  opacity: 0.6;
+}
+
+/* Remove number input spinners */
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+/* Submit Button */
+.submit-btn {
+  background: var(--bg-hover);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: var(--space-md) var(--space-lg);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  margin-top: var(--space-sm);
+}
+
+.submit-btn:hover {
+  background: var(--bg-active);
+  border-color: var(--function);
+}
+
+.submit-btn:active {
+  transform: scale(0.98);
+}
+
+/* History Section */
+.history-section {
+  background: var(--bg-secondary);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  padding: var(--space-lg);
+}
+
+.workout-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  max-height: 400px;
+  overflow-y: auto;
+  padding: var(--space-sm) 0;
+}
+
+.workout-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.workout-list::-webkit-scrollbar-track {
+  background: var(--bg-tertiary);
+  border-radius: 3px;
+}
+
+.workout-list::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 3px;
+}
+
+.workout-list::-webkit-scrollbar-thumb:hover {
+  background: var(--bg-active);
+}
+
+/* Workout Item */
+.workout-item {
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: var(--space-md);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-md);
+  transition: border-color 0.2s;
+}
+
+.workout-item:hover {
+  border-color: var(--bg-active);
+}
+
+.workout-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.workout-name {
+  font-size: 0.95rem;
+}
+
+.workout-details {
+  font-size: 0.8rem;
+  display: flex;
+  gap: var(--space-md);
+  flex-wrap: wrap;
+}
+
+.workout-notes {
+  font-size: 0.75rem;
+  margin-top: var(--space-xs);
+}
+
+.workout-date {
+  font-size: 0.7rem;
+  color: var(--comment);
+  margin-top: var(--space-xs);
+}
+
+.workout-actions {
+  display: flex;
+  gap: var(--space-xs);
+}
+
+.btn-delete {
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  padding: var(--space-xs) var(--space-sm);
+  color: var(--comment);
+  font-family: inherit;
+  font-size: 0.75rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-delete:hover {
+  color: var(--danger);
+  border-color: var(--danger);
+}
+
+/* Empty State */
+.empty-state {
+  text-align: center;
+  padding: var(--space-xl);
+  color: var(--comment);
+  font-style: italic;
+}
+
+/* Footer */
+.footer {
+  padding: var(--space-lg) 0;
+  text-align: center;
+  border-top: 1px solid var(--border);
+  margin-top: var(--space-xl);
+}
+
+/* Modal */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  backdrop-filter: blur(4px);
+}
+
+.modal.hidden {
+  display: none;
+}
+
+.modal-content {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: var(--space-xl);
+  text-align: center;
+  max-width: 300px;
+}
+
+.modal-content p {
+  margin-bottom: var(--space-lg);
+  font-size: 0.95rem;
+}
+
+.modal-actions {
+  display: flex;
+  gap: var(--space-md);
+  justify-content: center;
+}
+
+.btn-danger,
+.btn-cancel {
+  background: var(--bg-hover);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: var(--space-sm) var(--space-md);
+  font-family: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-danger {
+  color: var(--danger);
+  border-color: var(--danger);
+}
+
+.btn-danger:hover {
+  background: var(--danger);
+  color: var(--bg-tertiary);
+}
+
+.btn-cancel {
+  color: var(--text-secondary);
+}
+
+.btn-cancel:hover {
+  background: var(--bg-active);
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  body {
+    font-size: 13px;
+  }
+
+  .header {
+    flex-direction: column;
+    gap: var(--space-sm);
+    text-align: center;
+  }
+
+  .stats-section {
+    grid-template-columns: 1fr;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .workout-item {
+    flex-direction: column;
+  }
+
+  .workout-actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+}
+
+/* Animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.workout-item {
+  animation: fadeIn 0.3s ease;
+}
